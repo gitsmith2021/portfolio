@@ -3,61 +3,138 @@ import SectionWrapper from '@/components/sections/SectionWrapper'
 import Typography from '@/components/ui/Typography'
 import Button from '@/components/ui/Button'
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Layers, Code2, Smartphone } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Case Studies',
-  description: 'Deep dives into complex healthcare SaaS challenges, enterprise design systems, and clinical analytics.',
+  description:
+    'Real projects by Smith Immanuel G — UX Strategy, UI Design and Angular frontend development across healthcare SaaS products.',
 }
 
-const caseStudies = [
+// ─────────────────────────────────────────
+//  Role tags (consistent across all projects)
+// ─────────────────────────────────────────
+const roleTags = [
+  { icon: Layers,      label: 'UX Strategy' },
+  { icon: Code2,       label: 'UI Design' },
+  { icon: Code2,       label: 'Angular Frontend Dev' },
+  { icon: Smartphone,  label: 'Responsive-Ready' },
+]
+
+// ─────────────────────────────────────────
+//  Flagship project — Unite 3.0
+// ─────────────────────────────────────────
+const unite3Modules = [
   {
-    id: 'cs-emr',
-    title: 'Unified Healthcare EMR Platform',
-    category: 'UX Architecture & Strategy',
-    platform: 'Web & Tablet — Angular SaaS',
-    duration: '8+ months',
-    role: 'Lead UX Designer',
-    outcome: 'Reduced patient charting time; adopted by clinical teams nationally',
+    name: 'Doctor Dashboard',
     gradient: 'from-[var(--color-primary-500)] to-[#8b5cf6]',
-    accentBg: 'bg-[rgba(99,102,241,0.07)]',
-    accentBorder: 'border-[rgba(99,102,241,0.2)]',
-    problem: 'Clinical staff were navigating 4 disconnected legacy modules to complete a single patient visit, causing high cognitive load, frequent data entry errors, and clinician burnout — a direct patient safety concern.',
-    constraints: 'HIPAA compliance, integration with 10+ year-old backend databases, strict resistance to change from senior clinical staff, and zero tolerance for downtime during healthcare operations.',
-    process: 'Conducted contextual inquiry in real clinical environments — observing doctors, nurses, and admin in their workflow. Mapped multi-role journeys across 5 user types. Moved from low-fidelity sketches to a modular, component-driven architecture in Figma. Prioritized scanability and minimal-tap data entry at every iteration.',
-    tags: ['Healthcare SaaS', 'EMR', 'Journey Mapping', 'Information Architecture', 'Usability Testing', 'Angular'],
+    bg: 'bg-[rgba(99,102,241,0.08)]',
+    border: 'border-[rgba(99,102,241,0.2)]',
+    description: 'Real-time clinical overview for doctors — appointments, vitals, alerts, and patient queues in a unified, scannable layout optimised for clinical efficiency.',
   },
   {
-    id: 'cs-design-system',
-    title: 'Modular Design System at Enterprise Scale',
-    category: 'Design Systems Architecture',
-    platform: 'Figma Variables → Angular/SCSS/Kendo UI',
-    duration: '6 months',
-    role: 'Design Systems Lead',
-    outcome: 'Design inconsistency eliminated; developer handoff ~60% faster',
+    name: 'Billing Dashboard',
     gradient: 'from-[#8b5cf6] to-[var(--color-accent-500)]',
-    accentBg: 'bg-[rgba(139,92,246,0.07)]',
-    accentBorder: 'border-[rgba(139,92,246,0.2)]',
-    problem: 'Product inconsistency multiplied across agile engineering teams. Duplicate UI components in Figma and Angular codebase meant designers and engineers solved the same problem twice, damaging enterprise customer trust.',
-    constraints: 'Had to work within an existing Angular + Kendo UI + SCSS architecture without breaking in-production features. No dedicated migration sprint — all changes had to be incremental and backward-compatible.',
-    process: 'Conducted a full UI audit across all product modules — cataloguing every component, spacing value, and color usage. Engineered a token system (semantic colors, typography, spacing, radius). Mapped each Figma component variant 1:1 to its Angular/Kendo UI implementation. Established governance models and contribution guidelines.',
-    tags: ['Figma Variables', 'Design Tokens', 'Kendo UI', 'Angular', 'Component Governance', 'SCSS Architecture'],
+    bg: 'bg-[rgba(139,92,246,0.08)]',
+    border: 'border-[rgba(139,92,246,0.2)]',
+    description: 'Revenue cycle analytics and transaction tracking for billing teams. Complex data distilled into progressive, role-specific views with drill-down reports.',
   },
   {
-    id: 'cs-dashboard',
-    title: 'Doctor Intelligence & Analytics Dashboard',
-    category: 'Data Visualization · Clinical Analytics',
-    platform: 'Web Dashboard — Angular SaaS',
-    duration: '4 months',
-    role: 'Lead UX Designer',
-    outcome: 'Significant increase in daily active usage among clinical analytics users',
+    name: 'Scheduler',
     gradient: 'from-[var(--color-accent-500)] to-[#f97316]',
-    accentBg: 'bg-[rgba(236,72,153,0.07)]',
-    accentBorder: 'border-[rgba(236,72,153,0.2)]',
-    problem: 'Hospital leadership had access to raw clinical data but zero meaningful insights. Generating monthly outcome reports required 40+ hours of manual Excel work. Dashboard complexity meant most users disengaged within seconds.',
-    constraints: 'Massive data density requirements, API performance constraints limiting real-time rendering, and designing for non-technical senior stakeholders unfamiliar with data visualization conventions.',
-    process: 'Facilitated stakeholder interviews to identify the true KPI hierarchy. Researched charting libraries for Angular performance. Designed progressive disclosure models surfacing high-level summaries first. Designed and documented an interactive spotlight tour to onboard new users through dashboard features.',
-    tags: ['Data Visualization', 'Progressive Disclosure', 'Clinical Analytics', 'Stakeholder Interviews', 'Angular', 'Spotlight Tour'],
+    bg: 'bg-[rgba(236,72,153,0.08)]',
+    border: 'border-[rgba(236,72,153,0.2)]',
+    description: 'Multi-resource appointment scheduling with drag-and-drop UX, conflict detection, and provider-view calendars handling complex clinic workflows.',
+  },
+  {
+    name: 'Medical Records',
+    gradient: 'from-[#f97316] to-[var(--color-amber-500)]',
+    bg: 'bg-[rgba(249,115,22,0.08)]',
+    border: 'border-[rgba(249,115,22,0.2)]',
+    description: 'Structured patient history, lab results, prescriptions and clinical notes in a unified record — designed for speed of access during active consultations.',
+  },
+  {
+    name: 'Billing Module',
+    gradient: 'from-[var(--color-amber-500)] to-[var(--color-emerald-500)]',
+    bg: 'bg-[rgba(234,179,8,0.08)]',
+    border: 'border-[rgba(234,179,8,0.2)]',
+    description: 'End-to-end billing and claims entry for clinical staff — form-driven workflows with validation, charge capture, and insurance routing logic.',
+  },
+]
+
+// ─────────────────────────────────────────
+//  Additional projects
+// ─────────────────────────────────────────
+const additionalProjects = [
+  {
+    id: 'unite-onboarding',
+    name: 'Unite Onboarding Automation',
+    abbr: 'UA',
+    gradient: 'from-[var(--color-primary-500)] to-[#8b5cf6]',
+    bg: 'bg-[rgba(99,102,241,0.07)]',
+    border: 'border-[rgba(99,102,241,0.2)]',
+    description:
+      'Automated onboarding workflows for new clinical staff. Designed a guided, step-based onboarding experience — reducing setup time and support dependency.',
+  },
+  {
+    id: 'unite-eclaims',
+    name: 'Unite EClaims',
+    abbr: 'UE',
+    gradient: 'from-[#8b5cf6] to-[var(--color-accent-500)]',
+    bg: 'bg-[rgba(139,92,246,0.07)]',
+    border: 'border-[rgba(139,92,246,0.2)]',
+    description:
+      'WPF to Web Conversion — migrated a legacy Windows application to a modern Angular web platform. Maintained all business logic while delivering a responsive, accessible UI.',
+  },
+  {
+    id: 'unite2',
+    name: 'Unite 2.0',
+    abbr: 'U2',
+    gradient: 'from-[var(--color-accent-500)] to-[#f97316]',
+    bg: 'bg-[rgba(236,72,153,0.07)]',
+    border: 'border-[rgba(236,72,153,0.2)]',
+    description:
+      'Converted the existing WPF desktop app and Angular 1.6 codebase to Angular 6.0. Redesigned UI patterns to meet modern web standards across the platform.',
+  },
+  {
+    id: 'unite-casesheet',
+    name: 'Unite Casesheet Central Repository',
+    abbr: 'UR',
+    gradient: 'from-[#f97316] to-[var(--color-amber-500)]',
+    bg: 'bg-[rgba(249,115,22,0.07)]',
+    border: 'border-[rgba(249,115,22,0.2)]',
+    description:
+      'Centralised repository for all patient casesheets — structured data entry, search and retrieval UX designed for high-volume clinical documentation environments.',
+  },
+  {
+    id: 'unite-consent',
+    name: 'Unite Consent Forms',
+    abbr: 'UF',
+    gradient: 'from-[var(--color-amber-500)] to-[var(--color-emerald-500)]',
+    bg: 'bg-[rgba(234,179,8,0.07)]',
+    border: 'border-[rgba(234,179,8,0.2)]',
+    description:
+      'Digital consent form system for clinical procedures — replacing paper-based workflows with a trackable, legally compliant, multi-signature digital flow.',
+  },
+  {
+    id: 'unite-homecare',
+    name: 'Unite Homecare',
+    abbr: 'UH',
+    gradient: 'from-[var(--color-emerald-500)] to-[var(--color-primary-500)]',
+    bg: 'bg-[rgba(16,185,129,0.07)]',
+    border: 'border-[rgba(16,185,129,0.2)]',
+    description:
+      'Home care application for field service technicians syncing with external systems and the core Unite EMR. Offline-friendly, mobile-first design for on-site clinical visits.',
+  },
+  {
+    id: 'unite-internal',
+    name: 'Unite Internal Site',
+    abbr: 'US',
+    gradient: 'from-[var(--color-primary-500)] to-[var(--color-accent-500)]',
+    bg: 'bg-[rgba(99,102,241,0.07)]',
+    border: 'border-[rgba(99,102,241,0.2)]',
+    description:
+      'Internal company site for team communication, resource management, and product documentation — designed for daily use by cross-functional development and design teams.',
   },
 ]
 
@@ -65,87 +142,137 @@ export default function CaseStudiesPage() {
   return (
     <div className="bg-[var(--bg)]">
 
-      {/* ── Header Hero ── */}
+      {/* ── Hero ── */}
       <section className="relative overflow-hidden pt-24 sm:pt-32 pb-14 bg-[var(--bg)]">
         <div className="glow-orb h-[500px] w-[500px] bg-[var(--color-primary-500)] opacity-[0.08] -top-32 -right-32" aria-hidden="true" />
         <div className="glow-orb h-[350px] w-[350px] bg-[var(--color-accent-500)] opacity-[0.06] bottom-0 -left-16" aria-hidden="true" />
         <div className="noise-overlay" aria-hidden="true" />
 
         <div className="container-default relative z-10">
-          <span className="chip chip-primary mb-5 inline-flex">// Selected Case Studies</span>
+          <span className="chip chip-primary mb-5 inline-flex">// Case Studies</span>
           <h1 className="mb-5 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-balance leading-tight">
-            Solving complex problems{' '}
-            <span className="gradient-text">at scale.</span>
+            Products built at the{' '}
+            <span className="gradient-text">intersection of design & code.</span>
           </h1>
-          <p className="max-w-2xl text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed text-balance">
-            These aren&apos;t just screen designs. Each engagement required deep systems thinking, multi-stakeholder alignment, and tight collaboration between design and engineering. Visuals are available in-person due to NDAs.
+          <p className="max-w-2xl text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed mb-8">
+            Every project below involved full ownership — UX strategy, UI design, and Angular frontend development. All products are responsive-ready and built for real clinical and enterprise users.
           </p>
+
+          {/* Role badges */}
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            {[
+              { label: 'UX Strategy', color: 'bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-600)] dark:text-[var(--color-primary-300)] border-[rgba(99,102,241,0.25)]' },
+              { label: 'UI Design', color: 'bg-[rgba(139,92,246,0.1)] text-[#7c3aed] dark:text-[#c4b5fd] border-[rgba(139,92,246,0.25)]' },
+              { label: 'Angular Frontend Dev', color: 'bg-[rgba(236,72,153,0.1)] text-[var(--color-accent-600)] dark:text-[#f9a8d4] border-[rgba(236,72,153,0.25)]' },
+              { label: 'Responsive-Ready', color: 'bg-[rgba(16,185,129,0.1)] text-[var(--color-emerald-500)] border-[rgba(16,185,129,0.25)]' },
+            ].map(({ label, color }) => (
+              <span key={label} className={`chip border text-xs font-semibold ${color}`}>{label}</span>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── Case Studies ── */}
-      <div className="container-default pb-24 sm:pb-32 flex flex-col gap-8 sm:gap-16">
-        {caseStudies.map(({ id, title, category, platform, duration, role, outcome, gradient, accentBg, accentBorder, problem, constraints, process, tags }) => (
-          <div
-            key={id}
-            id={id}
-            className={`rounded-2xl sm:rounded-3xl border ${accentBorder} ${accentBg} overflow-hidden`}
-          >
-            {/* Gradient top bar */}
-            <div className={`h-1 w-full bg-gradient-to-r ${gradient}`} aria-hidden="true" />
-
-            <div className="grid lg:grid-cols-[1fr_1.6fr]">
-              {/* Summary side */}
-              <div className="p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[var(--border)] bg-[var(--bg)] flex flex-col">
-                <span className="text-xs font-bold tracking-widest uppercase text-[var(--fg-subtle)] mb-4 block">{category}</span>
-                <h2
-                  className={`text-xl sm:text-2xl font-bold tracking-tight text-balance leading-snug mb-6 bg-gradient-to-r ${gradient} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}
-                >
-                  {title}
+      {/* ── Flagship: Unite 3.0 ── */}
+      <section className="container-default pb-10 sm:pb-16">
+        <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[rgba(99,102,241,0.2)] bg-[rgba(99,102,241,0.04)]">
+          {/* Title bar */}
+          <div className="h-1 w-full bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)]" />
+          <div className="p-6 sm:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
+              <div>
+                <span className="text-[10px] font-mono tracking-widest text-[var(--fg-subtle)] uppercase block mb-1">Flagship Project · Healthcare SaaS (EMR)</span>
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)] [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]">
+                  Unite 3.0
                 </h2>
-
-                <div className="mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border)] pt-6">
-                  {[
-                    { label: 'Role', val: role },
-                    { label: 'Duration', val: duration },
-                    { label: 'Platform', val: platform },
-                    { label: 'Outcome', val: outcome },
-                  ].map(({ label, val }) => (
-                    <div key={label} className={label === 'Platform' || label === 'Outcome' ? 'col-span-2' : ''}>
-                      <span className="text-[10px] uppercase tracking-widest text-[var(--fg-subtle)] block mb-1">{label}</span>
-                      <span className={`text-sm font-medium ${label === 'Outcome' ? 'text-[var(--fg)]' : 'text-[var(--fg-muted)]'}`}>{val}</span>
-                    </div>
-                  ))}
-                </div>
               </div>
+              <span className="chip border border-[rgba(99,102,241,0.25)] bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-600)] dark:text-[var(--color-primary-300)] text-xs font-bold self-start sm:self-center">
+                UniteCare Software Solutions
+              </span>
+            </div>
+            <p className="text-sm sm:text-base text-[var(--fg-muted)] leading-relaxed mb-8 max-w-3xl">
+              The core clinical EMR platform — a full-scale healthcare SaaS product designed for multi-role users including doctors, billing staff, schedulers, and admin. I was responsible for end-to-end UX strategy, UI design, and Angular frontend development across all modules. Every module is responsive-ready.
+            </p>
 
-              {/* Deep dive side */}
-              <div className="p-6 sm:p-10 flex flex-col gap-6 sm:gap-8 bg-[var(--bg-surface)]">
-                {[
-                  { heading: 'The Problem', body: problem },
-                  { heading: 'Constraints', body: constraints },
-                  { heading: 'Process & Execution', body: process },
-                ].map(({ heading, body }) => (
-                  <div key={heading}>
-                    <h3 className="text-sm font-bold text-[var(--fg)] mb-2 tracking-tight">{heading}</h3>
-                    <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{body}</p>
+            {/* Sub-module cards */}
+            <div className="mb-6">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-4">Modules Designed & Developed</h3>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {unite3Modules.map(({ name, gradient, bg, border, description }) => (
+                  <div
+                    key={name}
+                    className={`group rounded-xl p-5 border ${bg} ${border} relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]`}
+                  >
+                    <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${gradient} opacity-80`} aria-hidden="true" />
+                    <h4 className={`text-sm font-bold mb-2 bg-gradient-to-r ${gradient} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>
+                      {name}
+                    </h4>
+                    <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{description}</p>
                   </div>
                 ))}
-
-                <div className="pt-4 border-t border-[var(--border)]">
-                  <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <span key={tag} className="chip border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] text-[11px]">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
+
+            {/* Outcomes */}
+            <div className="flex flex-wrap gap-4 pt-6 border-t border-[var(--border)]">
+              {[
+                'Reduced charting time for clinical staff',
+                'Unified multi-role UX across 5+ modules',
+                'Adopted across UniteCare client installations',
+              ].map((o) => (
+                <div key={o} className="flex items-center gap-1.5">
+                  <CheckCircle2 size={13} strokeWidth={2} className="text-[var(--color-emerald-500)] shrink-0" />
+                  <span className="text-xs font-medium text-[var(--fg-muted)]">{o}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
+        </div>
+      </section>
+
+      {/* ── Additional Projects ── */}
+      <section className="container-default pb-20 sm:pb-32">
+        <div className="mb-8 sm:mb-10">
+          <span className="chip chip-primary mb-4 inline-flex">// More Projects</span>
+          <Typography variant="h2" className="tracking-tight">
+            Other <span className="gradient-text">Healthcare & SaaS Work</span>
+          </Typography>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {additionalProjects.map(({ id, name, abbr, gradient, bg, border, description }) => (
+            <div
+              key={id}
+              className={`group relative rounded-2xl p-6 border ${bg} ${border} overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]`}
+            >
+              {/* Top gradient bar */}
+              <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${gradient}`} aria-hidden="true" />
+
+              {/* Avatar / abbr */}
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-black mb-4 bg-gradient-to-br ${gradient} shadow-sm`}
+              >
+                {abbr}
+              </div>
+
+              <h3
+                className={`text-base font-bold tracking-tight mb-3 bg-gradient-to-r ${gradient} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}
+              >
+                {name}
+              </h3>
+              <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{description}</p>
+
+              {/* Role tags */}
+              <div className="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-1.5">
+                {['UX Design', 'Angular', 'Responsive'].map((tag) => (
+                  <span key={tag} className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--fg-subtle)] bg-[var(--bg)]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* ── CTA ── */}
       <SectionWrapper className="bg-[var(--bg-surface)] border-t border-[var(--border)]">
@@ -156,7 +283,7 @@ export default function CaseStudiesPage() {
             <span className="gradient-text">full Figma files?</span>
           </Typography>
           <Typography variant="body-lg" muted className="mb-8 text-balance">
-            Full wireframe-to-prototype workflows, with complete user journey documentation, are available under NDA. Let&apos;s schedule a walkthrough.
+            Full wireframe-to-prototype workflows with complete user journey documentation are available under NDA. Let&apos;s schedule a walkthrough.
           </Typography>
           <Button variant="primary" size="lg" id="case-studies-contact-cta">
             <Link href="/contact">Schedule a Walkthrough</Link>

@@ -4,7 +4,6 @@ import StatsStrip from '@/components/sections/StatsStrip'
 import SectionWrapper from '@/components/sections/SectionWrapper'
 import ProcessFlow from '@/components/sections/ProcessFlow'
 import Capabilities from '@/components/sections/Capabilities'
-import Card from '@/components/ui/Card'
 import Typography from '@/components/ui/Typography'
 import Button from '@/components/ui/Button'
 import Link from 'next/link'
@@ -12,41 +11,9 @@ import { Layers2, FlaskConical, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Smith Immanuel G | Lead UX Designer',
-  description: 'Lead UX Designer with 10+ years in healthcare SaaS, design systems, and frontend-aligned product architecture.',
+  description: 'Lead UX Designer with 14+ years in healthcare SaaS, design systems, and frontend-aligned product architecture.',
 }
 
-const featuredWork = [
-  {
-    id: 'cs-emr',
-    title: 'Healthcare EMR Platform',
-    category: 'UX Architecture',
-    tag: 'Clinical SaaS',
-    tagColor: 'bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-600)] dark:text-[var(--color-primary-300)] border-[rgba(99,102,241,0.25)]',
-    gradient: 'from-[rgba(99,102,241,0.12)] to-[rgba(139,92,246,0.06)]',
-    description: 'Redesigned complex multi-role clinical workflows (Doctors, Staff, Admin). Reduced charting time and eliminated fragmentation across legacy modules.',
-    outcome: 'Reduced patient charting time significantly',
-  },
-  {
-    id: 'cs-design-system',
-    title: 'Enterprise Design System',
-    category: 'Design Systems',
-    tag: 'Figma → Angular',
-    tagColor: 'bg-[rgba(139,92,246,0.1)] text-[#7c3aed] dark:text-[#c4b5fd] border-[rgba(139,92,246,0.25)]',
-    gradient: 'from-[rgba(139,92,246,0.12)] to-[rgba(236,72,153,0.06)]',
-    description: 'Token-based component system across 6 teams. Figma variables mapped 1:1 to Angular/Kendo UI. Developer handoff time reduced by ~60%.',
-    outcome: '~60% faster developer handoff',
-  },
-  {
-    id: 'cs-dashboard',
-    title: 'Clinical Intelligence Dashboard',
-    category: 'Data Visualization',
-    tag: 'Analytics',
-    tagColor: 'bg-[rgba(236,72,153,0.1)] text-[var(--color-accent-600)] dark:text-[#f9a8d4] border-[rgba(236,72,153,0.25)]',
-    gradient: 'from-[rgba(236,72,153,0.10)] to-[rgba(249,115,22,0.05)]',
-    description: 'Replaced 40+ hours of manual reporting with an interactive dashboard. Progressive disclosure, spotlight tour, and role-based views.',
-    outcome: '85%+ increase in daily active users',
-  },
-]
 
 export default function HomePage() {
   return (
@@ -112,8 +79,8 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <span className="chip chip-primary mb-4 inline-flex">// Selected Work</span>
             <Typography variant="h2" className="tracking-tight">
-              Deep dives into{' '}
-              <span className="gradient-text">complex challenges</span>
+              Products built at the intersection of{' '}
+              <span className="gradient-text">design & code.</span>
             </Typography>
           </div>
           <Button variant="outline" size="md" id="view-all-work">
@@ -124,24 +91,86 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featuredWork.map(({ id, title, category, tag, tagColor, gradient, description, outcome }) => (
-            <Card key={id} variant="default" hoverable className="group bg-[var(--bg-elevated)] flex flex-col">
-              <div className={`mb-5 h-40 sm:h-44 rounded-xl bg-gradient-to-br ${gradient} flex flex-col items-center justify-center relative overflow-hidden border border-[var(--border)]`}>
-                <span className={`chip ${tagColor} border text-xs mb-2`}>{tag}</span>
-                <span className="text-xs font-mono tracking-widest text-[var(--fg-subtle)] uppercase opacity-60">NDA Protected</span>
+        {/* ── Flagship: Unite 3.0 ── */}
+        <div className="rounded-2xl overflow-hidden border border-[rgba(99,102,241,0.2)] bg-[rgba(99,102,241,0.04)] mb-5">
+          <div className="h-1 w-full bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)]" />
+          <div className="p-6 sm:p-9">
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
+              <div>
+                <span className="text-[10px] font-mono tracking-widest text-[var(--fg-subtle)] uppercase block mb-1">Flagship · Healthcare EMR · UniteCare</span>
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)] [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]">
+                  Unite 3.0
+                </h3>
               </div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-2 block">{category}</span>
-              <h3 className="text-lg font-semibold text-[var(--fg)] mb-3 tracking-tight leading-snug">{title}</h3>
-              <p className="text-sm text-[var(--fg-muted)] leading-relaxed flex-1">{description}</p>
-              <div className="mt-5 pt-5 border-t border-[var(--border)] flex items-center gap-2">
-                <CheckCircle2 size={13} strokeWidth={2} className="text-[var(--color-emerald-500)] shrink-0" />
-                <span className="text-xs font-medium text-[var(--fg-muted)]">{outcome}</span>
+              <div className="flex flex-wrap gap-1.5 sm:justify-end">
+                {['UX Strategy', 'UI Design', 'Angular'].map(t => (
+                  <span key={t} className="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-[rgba(99,102,241,0.25)] bg-[rgba(99,102,241,0.08)] text-[var(--color-primary-600)] dark:text-[var(--color-primary-300)]">{t}</span>
+                ))}
               </div>
-            </Card>
+            </div>
+            <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-6 max-w-2xl">
+              The core clinical EMR platform — end-to-end UX, UI design, and Angular frontend across all modules for doctors, billing staff, schedulers and admin.
+            </p>
+
+            {/* Sub-module chips */}
+            <div className="mb-6">
+              <span className="text-[10px] uppercase tracking-widest text-[var(--fg-subtle)] font-bold block mb-3">Modules Designed & Developed</span>
+              <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+                {[
+                  { name: 'Doctor Dashboard', g: 'from-[var(--color-primary-500)] to-[#8b5cf6]', bg: 'bg-[rgba(99,102,241,0.08)]', b: 'border-[rgba(99,102,241,0.2)]' },
+                  { name: 'Billing Dashboard', g: 'from-[#8b5cf6] to-[var(--color-accent-500)]', bg: 'bg-[rgba(139,92,246,0.08)]', b: 'border-[rgba(139,92,246,0.2)]' },
+                  { name: 'Scheduler',         g: 'from-[var(--color-accent-500)] to-[#f97316]', bg: 'bg-[rgba(236,72,153,0.08)]', b: 'border-[rgba(236,72,153,0.2)]' },
+                  { name: 'Medical Records',   g: 'from-[#f97316] to-[var(--color-amber-500)]', bg: 'bg-[rgba(249,115,22,0.08)]', b: 'border-[rgba(249,115,22,0.2)]' },
+                  { name: 'Billing Module',    g: 'from-[var(--color-amber-500)] to-[var(--color-emerald-500)]', bg: 'bg-[rgba(234,179,8,0.08)]', b: 'border-[rgba(234,179,8,0.2)]' },
+                ].map(({ name, g, bg, b }) => (
+                  <div key={name} className={`relative rounded-xl p-3 border ${bg} ${b} overflow-hidden`}>
+                    <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${g}`} aria-hidden="true" />
+                    <span className={`text-xs font-bold bg-gradient-to-r ${g} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>
+                      {name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Outcomes */}
+            <div className="flex flex-wrap gap-4 pt-5 border-t border-[var(--border)]">
+              {[
+                'Reduced charting time for clinical staff',
+                'Unified multi-role UX across 5+ modules',
+                'Responsive-ready across all modules',
+              ].map((o) => (
+                <div key={o} className="flex items-center gap-1.5">
+                  <CheckCircle2 size={12} strokeWidth={2} className="text-[var(--color-emerald-500)] shrink-0" />
+                  <span className="text-xs font-medium text-[var(--fg-muted)]">{o}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ── Secondary Projects ── */}
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-3">
+          {[
+            { abbr: 'UA', name: 'Unite Onboarding Automation', desc: 'Guided step-based onboarding for clinical staff — reducing setup time and support dependency.', g: 'from-[var(--color-primary-500)] to-[#8b5cf6]', bg: 'bg-[rgba(99,102,241,0.06)]', b: 'border-[rgba(99,102,241,0.2)]' },
+            { abbr: 'UE', name: 'Unite EClaims', desc: 'WPF to Web — migrated a legacy Windows app to a modern, responsive Angular web platform.', g: 'from-[#8b5cf6] to-[var(--color-accent-500)]', bg: 'bg-[rgba(139,92,246,0.06)]', b: 'border-[rgba(139,92,246,0.2)]' },
+            { abbr: 'UH', name: 'Unite Homecare', desc: 'Mobile-first field service app syncing with the core Unite EMR for home care technicians.', g: 'from-[var(--color-emerald-500)] to-[var(--color-primary-500)]', bg: 'bg-[rgba(16,185,129,0.06)]', b: 'border-[rgba(16,185,129,0.2)]' },
+          ].map(({ abbr, name, desc, g, bg, b }) => (
+            <div key={name} className={`group relative rounded-2xl p-5 sm:p-6 border ${bg} ${b} overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]`}>
+              <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${g}`} aria-hidden="true" />
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-black mb-4 bg-gradient-to-br ${g} shadow-sm`}>
+                {abbr}
+              </div>
+              <h4 className={`text-sm font-bold mb-2 bg-gradient-to-r ${g} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>
+                {name}
+              </h4>
+              <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{desc}</p>
+            </div>
           ))}
         </div>
       </SectionWrapper>
+
 
       {/* ── CTA ── */}
       <SectionWrapper className="bg-[var(--bg)] relative overflow-hidden border-t border-[var(--border)]">

@@ -95,9 +95,9 @@ export default function Navbar() {
                 <Link
                   href={href}
                   className={[
-                    'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+                    'px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200',
                     isActive
-                      ? 'bg-[var(--fg)] text-[var(--bg)]'
+                      ? 'bg-gradient-to-r from-[var(--color-primary-600)] via-[var(--color-primary-500)] to-[#8b5cf6] text-white shadow-[0_2px_10px_rgba(99,102,241,0.4)]'
                       : 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-surface)]',
                   ].join(' ')}
                   aria-current={isActive ? 'page' : undefined}
@@ -226,9 +226,9 @@ export default function Navbar() {
                     <Link
                       href={href}
                       className={[
-                        'block px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200',
+                        'block px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200',
                         isActive
-                          ? 'bg-[var(--fg)] text-[var(--bg)]'
+                          ? 'bg-gradient-to-r from-[var(--color-primary-600)] via-[var(--color-primary-500)] to-[#8b5cf6] text-white shadow-[0_2px_10px_rgba(99,102,241,0.4)]'
                           : 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--bg-surface)]',
                       ].join(' ')}
                       aria-current={isActive ? 'page' : undefined}

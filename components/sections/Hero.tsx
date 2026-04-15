@@ -45,7 +45,7 @@ export default function Hero() {
               Open to Global Remote Roles
             </span>
             <span className="text-sm text-[var(--fg-subtle)] font-medium hidden sm:inline">
-              Coimbatore, India · 10+ Years Experience
+              Coimbatore, India · 14+ Years Experience
             </span>
           </motion.div>
 

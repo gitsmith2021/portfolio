@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: '%s | Smith Immanuel G',
   },
   description:
-    'Lead UX Designer with 10+ years of experience integrating UX strategy, design systems, and frontend architecture for world-class SaaS products.',
+    'Lead UX Designer with 14+ years of experience integrating UX strategy, design systems, and frontend architecture for world-class SaaS products.',
   keywords: ['UX Designer', 'Lead Product Designer', 'Design Systems', 'Frontend', 'Portfolio', 'Healthcare SaaS'],
   authors: [{ name: 'Smith Immanuel G', url: 'https://in.linkedin.com/in/smith-immanuel-g-68b465360' }],
   creator: 'Smith Immanuel G',

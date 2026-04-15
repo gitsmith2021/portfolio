@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { fadeIn, viewportOnce } from '@/lib/animations'
 
 const stats = [
-  { value: '10+', label: 'Years of Craft', gradient: 'from-[var(--color-primary-500)] to-[#8b5cf6]' },
+  { value: '14+', label: 'Years of Craft', gradient: 'from-[var(--color-primary-500)] to-[#8b5cf6]' },
   { value: '5+',  label: 'Design Systems Built', gradient: 'from-[#8b5cf6] to-[var(--color-accent-500)]' },
   { value: '3+',  label: 'Teams Led', gradient: 'from-[var(--color-accent-500)] to-[#f97316]' },
   { value: '1',   label: 'US Client Visit', gradient: 'from-[#f97316] to-[var(--color-amber-500)]' },
