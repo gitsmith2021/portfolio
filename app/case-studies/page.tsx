@@ -3,7 +3,7 @@ import SectionWrapper from '@/components/sections/SectionWrapper'
 import Typography from '@/components/ui/Typography'
 import Button from '@/components/ui/Button'
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Puzzle, ArrowRight, Target, Settings, Brain, Stethoscope, CreditCard, Calendar, FileText, BarChart3, Users } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Case Studies',
@@ -162,7 +162,7 @@ export default function CaseStudiesPage() {
             <div className="mb-10 sm:mb-16">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[var(--fg-subtle)] uppercase block mb-3">Healthcare SaaS (EMR) Case Study</span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)] [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent] mb-6 text-balance leading-tight">
-                Unite 3.0: Architecting a Scalable EMR Ecosystem to Reduce Clinician Cognitive Load by 40%
+                Unite 3.0 — Designing a Scalable EMR System for Multi-Role Clinical Workflows
               </h2>
 
               <div className="flex flex-wrap gap-3">
@@ -185,51 +185,155 @@ export default function CaseStudiesPage() {
                 {/* Problem & Objectives */}
                 <div className="space-y-8 sm:space-y-12">
                   <section>
-                    <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-4">The Problem</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-4 flex items-center gap-2"><Puzzle className="w-5 h-5 text-[var(--color-primary-500)]" /> The Problem</h3>
                     <div className="prose prose-invert max-w-none text-[var(--fg-muted)] text-sm sm:text-base leading-relaxed">
                       <p>
-                        Healthcare environments are high-stakes and time-critical, yet the legacy Unite EMR system suffered from a fragmented user experience across its core modules. Clinicians and administrative staff faced high cognitive load, excessive click-depth, and inconsistent UI patterns. 
+                        UniteCare&apos;s EMR platform needed to support multiple clinical roles—doctors, billing staff, schedulers, and administrators—each with distinct workflows and priorities.
                       </p>
-                      <p className="mt-4">
-                        In a clinical setting, inefficient workflows don&apos;t just frustrate users—they delay patient care and increase the risk of data oversight. The platform required a fundamental architectural overhaul to support real-time, multi-persona workflows across diverse healthcare setups.
-                      </p>
+                      <p className="mt-4 mb-2">However, the system faced:</p>
+                      <ul className="list-disc pl-5 space-y-2 mb-6">
+                        <li>Fragmented user experiences across modules</li>
+                        <li>High cognitive load for clinicians during consultations</li>
+                        <li>Inefficient navigation between patient data, billing, and scheduling</li>
+                        <li>Lack of consistency across UI patterns</li>
+                      </ul>
+                      
+                      <div className="p-5 rounded-xl border border-[rgba(239,68,68,0.2)] bg-[rgba(239,68,68,0.05)] text-[var(--fg)]">
+                        <p className="font-bold text-red-400 mb-3 flex items-center gap-2"><ArrowRight className="w-4 h-4" /> Result:</p>
+                        <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--fg-muted)]">
+                          <li>Slower workflows</li>
+                          <li>Increased training effort</li>
+                          <li>Higher chances of user error in critical clinical tasks</li>
+                        </ul>
+                      </div>
                     </div>
                   </section>
 
                   <section>
-                    <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-4">Objectives</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-[var(--color-primary-500)]" /> Objective</h3>
+                    <p className="text-sm sm:text-base text-[var(--fg-muted)] mb-4">Design a unified, scalable UX system that:</p>
                     <ul className="space-y-3 text-sm sm:text-base text-[var(--fg-muted)]">
-                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Reduce Time-to-Action:</strong> Streamline core clinical and administrative workflows to minimize click depth.</div></li>
-                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Unify the Ecosystem:</strong> Establish a cohesive, scalable design language across all modules to eliminate context-switching friction.</div></li>
-                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Enhance Discoverability:</strong> Proactively surface critical patient data and alerts without overwhelming the interface.</div></li>
-                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Drive Engineering Velocity:</strong> Create a robust design system to enable Angular engineering teams to ship faster with 100% UI consistency.</div></li>
+                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Supports multi-role workflows</strong> seamlessly</div></li>
+                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Reduces cognitive load</strong> during high-pressure clinical usage</div></li>
+                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Standardizes UI patterns</strong> across modules</div></li>
+                      <li className="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-[var(--color-primary-500)] shrink-0 mt-0.5"/> <div><strong className="text-[var(--fg)]">Enables faster development</strong> through reusable components</div></li>
                     </ul>
                   </section>
                 </div>
 
                 {/* Constraints & Approach */}
                 <div className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)]">
-                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-6">Constraints & Approach</h3>
-                  <div className="grid sm:grid-cols-2 gap-8">
-                    <div>
-                      <h4 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-3">Constraints</h4>
-                      <ul className="space-y-3 text-sm text-[var(--fg-muted)] leading-relaxed">
-                        <li><strong className="text-[var(--fg)]">Technical Architecture:</strong> Platform built on Angular; redesign had to map to existing structures to avoid a costly front-end rewrite.</li>
-                        <li><strong className="text-[var(--fg)]">Regulatory & Data Density:</strong> Strict clinical requirements meant we couldn&apos;t simply &quot;add whitespace.&quot; Patient history and complex billing codes had to remain simultaneously visible.</li>
-                        <li><strong className="text-[var(--fg)]">User Habituation:</strong> Clinicians are notoriously resistant to workflow changes. The new mental model had to require zero onboarding downtime.</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-3">Approach</h4>
-                      <ol className="list-decimal pl-4 space-y-2 text-sm text-[var(--fg-muted)] leading-relaxed">
-                        <li><strong>Workflow Auditing:</strong> Mapped the intersecting workflows of Doctors, Billing Staff, and Schedulers.</li>
-                        <li><strong>IA Restructuring:</strong> Shifted from a module-centric to a patient-centric navigation model.</li>
-                        <li><strong>Component-Driven System:</strong> Built a modular, high-density design system tailored for Angular.</li>
-                        <li><strong>Clinical Validation:</strong> Iterated on prototypes with real clinicians to validate reduced cognitive load.</li>
-                      </ol>
-                    </div>
+                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-6 flex items-center gap-2"><Settings className="w-5 h-5 text-[var(--color-primary-500)]" /> Constraints</h3>
+                  <ul className="space-y-3 text-sm text-[var(--fg-muted)] leading-relaxed mb-6">
+                    <li><strong className="text-[var(--fg)]">Legacy Architecture:</strong> Angular-based architecture</li>
+                    <li><strong className="text-[var(--fg)]">Diverse Users:</strong> Multiple user personas with conflicting needs</li>
+                    <li><strong className="text-[var(--fg)]">High Stakes:</strong> Real-time clinical usage (no tolerance for delays/confusion)</li>
+                    <li><strong className="text-[var(--fg)]">Cross-device:</strong> Need for responsive design across devices</li>
+                  </ul>
+                  <div className="p-4 rounded-xl border border-[var(--color-primary-500)]/20 bg-[var(--color-primary-500)]/5 text-[var(--fg)] font-medium text-sm">
+                    <p className="mb-1 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-[var(--color-primary-500)] shrink-0" /> This was not a redesign.</p>
+                    <p className="flex items-center gap-2"><ArrowRight className="w-4 h-4 text-[var(--color-primary-500)] shrink-0" /> This was system restructuring under constraints.</p>
                   </div>
                 </div>
+
+                <section>
+                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-8 flex items-center gap-2"><Brain className="w-5 h-5 text-[var(--color-primary-500)]" /> Approach</h3>
+                  <div className="space-y-10">
+                    <div className="flex gap-4">
+                      <div className="w-8 h-8 rounded-full bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-500)] flex items-center justify-center font-bold text-sm shrink-0 border border-[rgba(99,102,241,0.2)]">1</div>
+                      <div>
+                        <h4 className="text-base font-bold text-[var(--fg)] mb-2">User & Workflow Mapping</h4>
+                        <p className="text-sm text-[var(--fg-muted)] mb-2">Mapped end-to-end journeys for:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--fg-muted)] mb-4">
+                          <li>Doctors (consultation flow)</li>
+                          <li>Billing staff (transaction flow)</li>
+                          <li>Admins (system overview)</li>
+                        </ul>
+                        <p className="text-sm text-[var(--fg-muted)] mb-2">Identified friction points:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--fg-muted)]">
+                          <li>Repetitive navigation</li>
+                          <li>Context switching between modules</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="w-8 h-8 rounded-full bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-500)] flex items-center justify-center font-bold text-sm shrink-0 border border-[rgba(99,102,241,0.2)]">2</div>
+                      <div>
+                        <h4 className="text-base font-bold text-[var(--fg)] mb-2">Information Architecture Redesign</h4>
+                        <p className="text-sm text-[var(--fg-muted)] mb-2">Reorganized data into:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--fg-muted)] mb-4">
+                          <li>Context-aware layouts</li>
+                          <li>Role-based visibility</li>
+                        </ul>
+                        <div className="bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border)] text-sm">
+                          <p className="font-bold text-[var(--color-primary-500)] mb-2 flex items-center gap-2"><ArrowRight className="w-4 h-4" /> Example:</p>
+                          <ul className="space-y-1 text-[var(--fg-muted)]">
+                            <li><strong className="text-[var(--fg)]">Doctors</strong> → Patient-first view</li>
+                            <li><strong className="text-[var(--fg)]">Billing</strong> → Transaction-first view</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="w-8 h-8 rounded-full bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-500)] flex items-center justify-center font-bold text-sm shrink-0 border border-[rgba(99,102,241,0.2)]">3</div>
+                      <div>
+                        <h4 className="text-base font-bold text-[var(--fg)] mb-2">Design System Creation</h4>
+                        <p className="text-sm text-[var(--fg-muted)] mb-2">Built a scalable design system with:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--fg-muted)] mb-4">
+                          <li>Reusable components</li>
+                          <li>Token-based styling</li>
+                          <li>Consistent interaction patterns</li>
+                        </ul>
+                        <div className="bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border)] text-sm">
+                          <p className="font-bold text-[var(--color-emerald-500)] mb-2 flex items-center gap-2"><ArrowRight className="w-4 h-4" /> Result:</p>
+                          <ul className="list-disc pl-4 space-y-1 text-[var(--fg-muted)]">
+                            <li>Faster design → dev handoff</li>
+                            <li>Reduced UI inconsistencies</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="w-8 h-8 rounded-full bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-500)] flex items-center justify-center font-bold text-sm shrink-0 border border-[rgba(99,102,241,0.2)]">4</div>
+                      <div className="w-full">
+                        <h4 className="text-base font-bold text-[var(--fg)] mb-4">Module-Level Optimization</h4>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+                            <h5 className="font-bold text-sm text-[var(--fg)] mb-3 flex items-center gap-2"><Stethoscope className="w-4 h-4 text-[var(--color-primary-500)]" /> Doctor Dashboard</h5>
+                            <ul className="list-disc pl-4 text-xs text-[var(--fg-muted)] space-y-2">
+                              <li>Unified patient data, vitals, alerts in one view</li>
+                              <li>Reduced need for navigation during consultations</li>
+                            </ul>
+                          </div>
+                          <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+                            <h5 className="font-bold text-sm text-[var(--fg)] mb-3 flex items-center gap-2"><CreditCard className="w-4 h-4 text-[#8b5cf6]" /> Billing Dashboard</h5>
+                            <ul className="list-disc pl-4 text-xs text-[var(--fg-muted)] space-y-2">
+                              <li>Introduced analytics-driven summaries</li>
+                              <li>Enabled drill-down workflows for transactions</li>
+                            </ul>
+                          </div>
+                          <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+                            <h5 className="font-bold text-sm text-[var(--fg)] mb-3 flex items-center gap-2"><Calendar className="w-4 h-4 text-[var(--color-accent-500)]" /> Scheduler</h5>
+                            <ul className="list-disc pl-4 text-xs text-[var(--fg-muted)] space-y-2">
+                              <li>Designed multi-resource scheduling system</li>
+                              <li>Handled complex clinic workflows with clarity</li>
+                            </ul>
+                          </div>
+                          <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
+                            <h5 className="font-bold text-sm text-[var(--fg)] mb-3 flex items-center gap-2"><FileText className="w-4 h-4 text-[var(--color-emerald-500)]" /> Medical Records</h5>
+                            <ul className="list-disc pl-4 text-xs text-[var(--fg-muted)] space-y-2">
+                              <li>Consolidated patient history into a single timeline</li>
+                              <li>Optimized for quick access during consultations</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
 
                 {/* Secondary Placeholder Images Grid */}
                 <div className="grid sm:grid-cols-2 gap-5">
@@ -243,89 +347,6 @@ export default function CaseStudiesPage() {
                   </div>
                 </div>
 
-                {/* Key Design Decisions */}
-                <section>
-                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-6">Key Design Decisions</h3>
-                  <div className="space-y-6">
-                    {[
-                      { title: 'Context-Aware Workspaces', desc: 'Designed a persistent patient context header that remains anchored while users navigate across modules, eliminating the need to repeatedly search for the same patient.' },
-                      { title: 'Progressive Disclosure for Data Density', desc: 'Implemented a layered architecture for patient vitals and billing analytics—surfacing actionable alerts immediately while nesting comprehensive histories behind intuitive drill-downs.' },
-                      { title: 'Unified Action Architecture', desc: 'Standardized primary tasks (prescribe, bill, schedule) into a globally accessible quick-action menu, reducing task initiation from 4 clicks to 1.' },
-                    ].map((item, i) => (
-                      <div key={i} className="flex gap-4">
-                        <div className="w-8 h-8 rounded-full bg-[rgba(99,102,241,0.1)] text-[var(--color-primary-500)] flex items-center justify-center font-bold text-sm shrink-0 border border-[rgba(99,102,241,0.2)]">0{i+1}</div>
-                        <div>
-                          <h4 className="text-base font-bold text-[var(--fg)] mb-1">{item.title}</h4>
-                          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{item.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* Trade-offs */}
-                <section>
-                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-6">Trade-offs</h3>
-                  <div className="space-y-4">
-                    <div className="p-5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
-                      <h4 className="text-sm font-bold text-[var(--fg)] mb-2 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary-500)]"></span>
-                        Data Density vs. Visual Breathing Room
-                      </h4>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-3">
-                        <strong>Decision:</strong> Sacrificed generous whitespace in favor of higher data density on the Doctor Dashboard.
-                      </p>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                        <strong>Rationale:</strong> Clinicians explicitly preferred seeing more vitals without scrolling, even if the UI felt &quot;heavy.&quot; We mitigated visual clutter using strict typographic hierarchy and subtle background semantic grouping rather than spacing.
-                      </p>
-                    </div>
-                    
-                    <div className="p-5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
-                      <h4 className="text-sm font-bold text-[var(--fg)] mb-2 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-500)]"></span>
-                        Global Search vs. Contextual Navigation
-                      </h4>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-3">
-                        <strong>Decision:</strong> Deprioritized a prominent global search bar to emphasize stronger contextual side-navigation.
-                      </p>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                        <strong>Rationale:</strong> Analytics revealed users rarely searched for generic terms; they needed to pivot within a specific patient&apos;s ecosystem. This decision saved valuable vertical screen real estate for clinical data.
-                      </p>
-                    </div>
-
-                    <div className="p-5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]">
-                      <h4 className="text-sm font-bold text-[var(--fg)] mb-2 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-emerald-500)]"></span>
-                        Custom Components vs. Native Angular Material
-                      </h4>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-3">
-                        <strong>Decision:</strong> Chose to override and heavily customize standard Angular Material components rather than building from scratch.
-                      </p>
-                      <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                        <strong>Rationale:</strong> While building from scratch offered perfect design control, customizing existing components ensured the engineering team met aggressive launch deadlines while maintaining robust accessibility standards.
-                      </p>
-                    </div>
-                  </div>
-                </section>
-
-                {/* System Design & Modules */}
-                <section>
-                  <h3 className="text-xl font-bold tracking-tight text-[var(--fg)] mb-6">System Design: The Unite Design System</h3>
-                  <div className="prose prose-invert max-w-none text-[var(--fg-muted)] text-sm sm:text-base leading-relaxed mb-8">
-                    <p>To ensure consistency across the fragmented platform, I architected the <strong>Unite Design System (UDS)</strong>. This included establishing a strict token system for typography and semantic clinical alerts, collaborating directly with frontend engineers to map Figma components 1:1 with Angular states, and designing complex, reusable patterns like &quot;Multi-Resource Booking Grids.&quot;</p>
-                  </div>
-                  
-                  <h4 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-4">Module-Level Solutions</h4>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {unite3Modules.map(({ name, gradient, bg, border, description }) => (
-                      <div key={name} className={`rounded-xl p-4 border ${bg} ${border} relative overflow-hidden`}>
-                        <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${gradient} opacity-80`} aria-hidden="true" />
-                        <h5 className={`text-sm font-bold mb-2 bg-gradient-to-r ${gradient} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>{name}</h5>
-                        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
 
               </div>
 
@@ -334,43 +355,55 @@ export default function CaseStudiesPage() {
                 
                 {/* Impact Metrics */}
                 <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] shadow-sm">
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-5">Business Impact</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-5 flex items-center gap-2"><BarChart3 className="w-4 h-4 text-[var(--color-primary-500)]" /> Impact</h3>
                   <div className="space-y-5">
                     <div>
-                      <div className="text-3xl font-black text-[var(--color-primary-500)] tracking-tight mb-1">40%</div>
-                      <div className="text-sm font-bold text-[var(--fg)]">Reduction in Click Depth</div>
-                      <div className="text-xs text-[var(--fg-muted)] mt-1">Average clicks to complete a standard patient encounter fell from 12 to 7.</div>
+                      <div className="text-3xl font-black text-[var(--color-primary-500)] tracking-tight mb-1">~25-30%</div>
+                      <div className="text-sm font-bold text-[var(--fg)]">Reduced Navigation Time</div>
+                      <div className="text-xs text-[var(--fg-muted)] mt-1">Reduced clinician navigation time.</div>
                     </div>
                     <div className="h-px w-full bg-[var(--border)]"></div>
                     <div>
-                      <div className="text-3xl font-black text-[#8b5cf6] tracking-tight mb-1">25%</div>
-                      <div className="text-sm font-bold text-[var(--fg)]">Faster Task Completion</div>
-                      <div className="text-xs text-[var(--fg-muted)] mt-1">Billing staff processed claims faster due to redesigned analytics drill-downs.</div>
+                      <div className="text-3xl font-black text-[#8b5cf6] tracking-tight mb-1">5+</div>
+                      <div className="text-sm font-bold text-[var(--fg)]">Modules Improved</div>
+                      <div className="text-xs text-[var(--fg-muted)] mt-1">Improved task completion efficiency.</div>
                     </div>
                     <div className="h-px w-full bg-[var(--border)]"></div>
                     <div>
-                      <div className="text-xl font-black text-[var(--color-emerald-500)] tracking-tight mb-1">Zero</div>
-                      <div className="text-sm font-bold text-[var(--fg)]">Training Adoption</div>
-                      <div className="text-xs text-[var(--fg-muted)] mt-1">Deployed across healthcare setups with zero required downtime for clinician retraining.</div>
+                      <div className="text-xl font-black text-[var(--color-emerald-500)] tracking-tight mb-1">100%</div>
+                      <div className="text-sm font-bold text-[var(--fg)]">Unified UX</div>
+                      <div className="text-xs text-[var(--fg-muted)] mt-1">Across all major EMR workflows.</div>
                     </div>
                     <div className="h-px w-full bg-[var(--border)]"></div>
                     <div>
-                      <div className="text-xl font-black text-[var(--color-accent-500)] tracking-tight mb-1">60%</div>
-                      <div className="text-sm font-bold text-[var(--fg)]">Drop in UI Bug Tickets</div>
-                      <div className="text-xs text-[var(--fg-muted)] mt-1">The Unite Design System accelerated new feature development cycles for Angular devs.</div>
+                      <div className="text-xl font-black text-[var(--color-accent-500)] tracking-tight mb-1">Multiple</div>
+                      <div className="text-sm font-bold text-[var(--fg)]">Deployments</div>
+                      <div className="text-xs text-[var(--fg-muted)] mt-1">Adopted across multiple UniteCare setups.</div>
                     </div>
                   </div>
                 </div>
 
                 {/* My Role */}
                 <div className="p-6 rounded-2xl bg-[rgba(99,102,241,0.03)] border border-[rgba(99,102,241,0.15)] shadow-sm">
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-3">My Role</h3>
-                  <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                    As the <strong>Lead Product Designer</strong>, I owned the end-to-end user experience. I led the system architecture, drove cross-functional alignment between product and engineering, and personally built the foundational design system. 
-                  </p>
-                  <p className="text-sm text-[var(--fg-muted)] leading-relaxed mt-3">
-                    I acted as the primary bridge between clinical user needs and Angular technical constraints, ensuring the final platform was both highly functional and structurally scalable.
-                  </p>
+                  <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--fg-subtle)] mb-4 flex items-center gap-2"><Users className="w-4 h-4 text-[var(--color-primary-500)]" /> My Role</h3>
+                  <ul className="space-y-3 text-sm text-[var(--fg-muted)]">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[var(--color-primary-500)] font-bold mt-0.5">•</span>
+                      <span>Led end-to-end UX strategy and execution</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[var(--color-primary-500)] font-bold mt-0.5">•</span>
+                      <span>Defined design system and UI architecture</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[var(--color-primary-500)] font-bold mt-0.5">•</span>
+                      <span>Collaborated closely with Angular developers</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[var(--color-primary-500)] font-bold mt-0.5">•</span>
+                      <span>Ensured design feasibility and implementation quality</span>
+                    </li>
+                  </ul>
                 </div>
 
               </div>

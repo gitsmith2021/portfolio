@@ -111,7 +111,7 @@ export default function HomePage() {
               </div>
             </div>
             <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-6 max-w-2xl">
-              Architecting a Scalable EMR Ecosystem to Reduce Clinician Cognitive Load by 40%. Led end-to-end UX strategy, system design, and frontend collaboration.
+              Designing a Scalable EMR System for Multi-Role Clinical Workflows. Led end-to-end UX strategy, system design, and frontend collaboration.
             </p>
 
             {/* Sub-module chips */}
@@ -138,9 +138,9 @@ export default function HomePage() {
             {/* Outcomes */}
             <div className="flex flex-wrap gap-4 pt-5 border-t border-[var(--border)]">
               {[
-                '40% Reduction in Click Depth',
-                'Zero-Training Adoption',
-                '60% fewer UI bugs via Design System',
+                '~25-30% Reduced Navigation Time',
+                'Unified UX across EMR workflows',
+                'Adopted across multiple deployments',
               ].map((o) => (
                 <div key={o} className="flex items-center gap-1.5">
                   <CheckCircle2 size={12} strokeWidth={2} className="text-[var(--color-emerald-500)] shrink-0" />

@@ -36,16 +36,16 @@ export default function Hero() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl mx-auto flex flex-col items-center text-center"
+          className="max-w-4xl flex flex-col items-start text-left"
         >
           {/* ── Eyebrow ── */}
-          <motion.div variants={staggerItem} className="mb-7 flex flex-wrap items-center justify-center gap-3">
-            <span className="chip chip-primary">
-              <Radio size={14} strokeWidth={2.5} className="text-[var(--color-emerald-500)] dark:text-[var(--color-emerald-400)]" />
-              Open to Roles Worldwide
+          <motion.div variants={staggerItem} className="mb-7 flex flex-wrap items-center justify-start gap-3">
+
+            <span className="chip border bg-[rgba(99,102,241,0.08)] text-[var(--color-primary-600)] dark:text-[var(--color-primary-400)] border-[rgba(99,102,241,0.2)] text-xs sm:text-sm font-semibold">
+              Global Vision - Indian Roots
             </span>
-            <span className="text-sm text-[var(--fg-subtle)] font-medium">
-              Based in India · 14+ Years Experience
+            <span className="chip border bg-[rgba(139,92,246,0.08)] text-[#7c3aed] dark:text-[#a78bfa] border-[rgba(139,92,246,0.2)] text-xs sm:text-sm font-semibold">
+              14+ Years Experience
             </span>
           </motion.div>
 
@@ -65,7 +65,7 @@ export default function Hero() {
 
           {/* ── Subtext ── */}
           <motion.div variants={staggerItem}>
-            <p className="mb-10 max-w-2xl mx-auto text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed text-balance">
+            <p className="mb-10 max-w-2xl text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed text-balance">
               Lead UX Designer specializing in healthcare SaaS, enterprise design systems,
               and frontend-aligned product architecture at{' '}
               <span className="font-semibold text-[var(--fg)]">UniteCare Software Solutions</span>.
@@ -73,7 +73,7 @@ export default function Hero() {
           </motion.div>
 
           {/* ── CTAs ── */}
-          <motion.div variants={staggerItem} className="flex flex-wrap items-center justify-center gap-4">
+          <motion.div variants={staggerItem} className="flex flex-wrap items-center justify-start gap-4">
             <Button variant="primary" size="lg" id="hero-cta-work">
               <Link href="/case-studies" className="flex items-center gap-2.5">
                 View Case Studies
