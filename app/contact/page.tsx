@@ -26,7 +26,7 @@ function DribbbleIcon({ size = 22, strokeWidth = 1.75 }: { size?: number; stroke
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: "Get in touch with Smith Immanuel G — Lead UX Designer open to global remote opportunities.",
+  description: "Get in touch with Smith Immanuel G — Lead UX Designer open to global opportunities.",
 }
 
 const contacts = [
@@ -104,13 +104,13 @@ export default function ContactPage() {
             together.
           </h1>
           <p className="max-w-xl mx-auto text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed">
-            I&apos;m open to global remote roles, consulting, and collaboration. Reach out through any of the channels below.
+            I&apos;m open to global roles, consulting, and collaboration. Reach out through any of the channels below.
           </p>
 
           {/* Location badge */}
           <div className="mt-6 flex items-center justify-center gap-2 text-sm text-[var(--fg-subtle)]">
             <MapPin size={14} strokeWidth={1.75} className="text-[var(--color-primary-400)]" />
-            <span>Coimbatore, India · Open to Remote Worldwide</span>
+            <span>Coimbatore, India · Open to Roles Worldwide</span>
           </div>
         </div>
       </section>

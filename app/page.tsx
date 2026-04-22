@@ -94,6 +94,7 @@ export default function HomePage() {
         {/* ── Flagship: Unite 3.0 ── */}
         <div className="rounded-2xl overflow-hidden border border-[rgba(99,102,241,0.2)] bg-[rgba(99,102,241,0.04)] mb-5">
           <div className="h-1 w-full bg-gradient-to-r from-[var(--color-primary-600)] via-[#8b5cf6] to-[var(--color-accent-500)]" />
+
           <div className="p-6 sm:p-9">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
@@ -110,7 +111,7 @@ export default function HomePage() {
               </div>
             </div>
             <p className="text-sm text-[var(--fg-muted)] leading-relaxed mb-6 max-w-2xl">
-              The core clinical EMR platform — end-to-end UX, UI design, and Angular frontend across all modules for doctors, billing staff, schedulers and admin.
+              Architecting a Scalable EMR Ecosystem to Reduce Clinician Cognitive Load by 40%. Led end-to-end UX strategy, system design, and frontend collaboration.
             </p>
 
             {/* Sub-module chips */}
@@ -120,9 +121,9 @@ export default function HomePage() {
                 {[
                   { name: 'Doctor Dashboard', g: 'from-[var(--color-primary-500)] to-[#8b5cf6]', bg: 'bg-[rgba(99,102,241,0.08)]', b: 'border-[rgba(99,102,241,0.2)]' },
                   { name: 'Billing Dashboard', g: 'from-[#8b5cf6] to-[var(--color-accent-500)]', bg: 'bg-[rgba(139,92,246,0.08)]', b: 'border-[rgba(139,92,246,0.2)]' },
-                  { name: 'Scheduler',         g: 'from-[var(--color-accent-500)] to-[#f97316]', bg: 'bg-[rgba(236,72,153,0.08)]', b: 'border-[rgba(236,72,153,0.2)]' },
-                  { name: 'Medical Records',   g: 'from-[#f97316] to-[var(--color-amber-500)]', bg: 'bg-[rgba(249,115,22,0.08)]', b: 'border-[rgba(249,115,22,0.2)]' },
-                  { name: 'Billing Module',    g: 'from-[var(--color-amber-500)] to-[var(--color-emerald-500)]', bg: 'bg-[rgba(234,179,8,0.08)]', b: 'border-[rgba(234,179,8,0.2)]' },
+                  { name: 'Scheduler', g: 'from-[var(--color-accent-500)] to-[#f97316]', bg: 'bg-[rgba(236,72,153,0.08)]', b: 'border-[rgba(236,72,153,0.2)]' },
+                  { name: 'Medical Records', g: 'from-[#f97316] to-[var(--color-amber-500)]', bg: 'bg-[rgba(249,115,22,0.08)]', b: 'border-[rgba(249,115,22,0.2)]' },
+                  { name: 'Billing Module', g: 'from-[var(--color-amber-500)] to-[var(--color-emerald-500)]', bg: 'bg-[rgba(234,179,8,0.08)]', b: 'border-[rgba(234,179,8,0.2)]' },
                 ].map(({ name, g, bg, b }) => (
                   <div key={name} className={`relative rounded-xl p-3 border ${bg} ${b} overflow-hidden`}>
                     <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${g}`} aria-hidden="true" />
@@ -137,9 +138,9 @@ export default function HomePage() {
             {/* Outcomes */}
             <div className="flex flex-wrap gap-4 pt-5 border-t border-[var(--border)]">
               {[
-                'Reduced charting time for clinical staff',
-                'Unified multi-role UX across 5+ modules',
-                'Responsive-ready across all modules',
+                '40% Reduction in Click Depth',
+                'Zero-Training Adoption',
+                '60% fewer UI bugs via Design System',
               ].map((o) => (
                 <div key={o} className="flex items-center gap-1.5">
                   <CheckCircle2 size={12} strokeWidth={2} className="text-[var(--color-emerald-500)] shrink-0" />
@@ -157,15 +158,17 @@ export default function HomePage() {
             { abbr: 'UE', name: 'Unite EClaims', desc: 'WPF to Web — migrated a legacy Windows app to a modern, responsive Angular web platform.', g: 'from-[#8b5cf6] to-[var(--color-accent-500)]', bg: 'bg-[rgba(139,92,246,0.06)]', b: 'border-[rgba(139,92,246,0.2)]' },
             { abbr: 'UH', name: 'Unite Homecare', desc: 'Mobile-first field service app syncing with the core Unite EMR for home care technicians.', g: 'from-[var(--color-emerald-500)] to-[var(--color-primary-500)]', bg: 'bg-[rgba(16,185,129,0.06)]', b: 'border-[rgba(16,185,129,0.2)]' },
           ].map(({ abbr, name, desc, g, bg, b }) => (
-            <div key={name} className={`group relative rounded-2xl p-5 sm:p-6 border ${bg} ${b} overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]`}>
+            <div key={name} className={`group relative rounded-2xl overflow-hidden border ${bg} ${b} transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-md)]`}>
               <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${g}`} aria-hidden="true" />
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-black mb-4 bg-gradient-to-br ${g} shadow-sm`}>
-                {abbr}
+              <div className="p-5">
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-black mb-3 bg-gradient-to-br ${g} shadow-sm`}>
+                  {abbr}
+                </div>
+                <h4 className={`text-sm font-bold mb-2 bg-gradient-to-r ${g} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>
+                  {name}
+                </h4>
+                <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{desc}</p>
               </div>
-              <h4 className={`text-sm font-bold mb-2 bg-gradient-to-r ${g} [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]`}>
-                {name}
-              </h4>
-              <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
@@ -183,7 +186,7 @@ export default function HomePage() {
             products together.
           </Typography>
           <Typography variant="body-lg" muted className="mb-8 text-balance leading-relaxed">
-            Open to global remote opportunities and consulting. Let&apos;s discuss what I can bring to your team.
+            Open to global opportunities and consulting. Let&apos;s discuss what I can bring to your team.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button variant="primary" size="lg" id="home-contact-cta">

@@ -161,22 +161,40 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Abstract Visual */}
-            <div className="relative flex items-center justify-center rounded-2xl bg-[var(--bg-surface)] p-6 sm:p-8 border border-[var(--border)] overflow-hidden min-h-[240px] sm:min-h-[340px]">
-              <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: 'linear-gradient(var(--fg) 1px, transparent 1px), linear-gradient(90deg, var(--fg) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-              <div className="relative z-10 w-full max-w-[240px] flex flex-col gap-4">
-                <div className="flex gap-3">
-                  <div className="h-10 flex-1 rounded-lg bg-gradient-to-r from-[var(--color-primary-500)] to-[#8b5cf6] opacity-90" />
-                  <div className="h-10 w-10 rounded-lg border-2 border-[var(--color-primary-400)] opacity-60" />
+            {/* Abstract Design Process Visual */}
+            <div className="relative hidden lg:block">
+              {/* Glow */}
+              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[var(--color-primary-500)] via-[#8b5cf6] to-[var(--color-accent-500)] opacity-15 blur-2xl" />
+              {/* Frame */}
+              <div className="relative rounded-2xl overflow-hidden border border-[rgba(99,102,241,0.25)] shadow-[0_24px_64px_rgba(99,102,241,0.15)] bg-[var(--bg-surface)] p-6">
+                {/* Abstract colored bars representing a wireframe/design */}
+                <div className="flex flex-col gap-3">
+                  <div className="flex gap-3">
+                    <div className="h-7 flex-1 rounded-lg bg-gradient-to-r from-[var(--color-primary-400)] to-[var(--color-primary-500)] opacity-70" />
+                    <div className="h-7 w-16 rounded-lg bg-[var(--border)]" />
+                  </div>
+                  <div className="flex gap-2 mt-1">
+                    <div className="h-20 flex-1 rounded-lg bg-gradient-to-br from-[var(--color-primary-100)] to-[var(--color-primary-200)] dark:from-[var(--color-primary-900)] dark:to-[var(--color-primary-800)]" />
+                    <div className="h-20 flex-1 rounded-lg bg-gradient-to-br from-[rgba(139,92,246,0.12)] to-[rgba(139,92,246,0.22)]" />
+                  </div>
+                  <div className="flex gap-3">
+                    <div className="h-5 w-20 rounded-md bg-gradient-to-r from-[#8b5cf6] to-[var(--color-accent-400)] opacity-50" />
+                    <div className="h-5 flex-1 rounded-md bg-[var(--border)] opacity-40" />
+                  </div>
+                  <div className="flex gap-2">
+                    <div className="h-14 flex-[2] rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)]" />
+                    <div className="h-14 flex-1 rounded-lg bg-gradient-to-b from-[rgba(236,72,153,0.08)] to-[rgba(236,72,153,0.15)] border border-[rgba(236,72,153,0.12)]" />
+                  </div>
+                  <div className="flex gap-3">
+                    <div className="h-4 w-14 rounded-md bg-[var(--color-emerald-400)] opacity-35" />
+                    <div className="h-4 w-24 rounded-md bg-[var(--border)] opacity-35" />
+                    <div className="h-4 flex-1 rounded-md bg-[var(--border)] opacity-25" />
+                  </div>
                 </div>
-                <div className="h-px bg-[var(--border)]" />
-                <div className="grid grid-cols-3 gap-2.5">
-                  {Array.from({ length: 6 }, (_, i) => (
-                    <div key={i} className="h-9 rounded-md border border-[var(--border)]" style={{ background: `rgba(99,102,241,${0.05 + i * 0.025})` }} />
-                  ))}
-                </div>
-                <div className="h-px bg-[var(--border)]" />
-                <div className="h-12 rounded-lg border-2 border-dashed border-[var(--color-primary-300)] dark:border-[var(--color-primary-700)] opacity-40" />
+              </div>
+              {/* Floating chip */}
+              <div className="absolute -bottom-3 -right-3 bg-[var(--bg-surface)] border border-[rgba(99,102,241,0.25)] rounded-xl px-3 py-2 shadow-[var(--shadow-md)] flex items-center gap-2">
+                <span className="text-xs font-semibold text-[var(--fg)]">Figma → Angular/SCSS</span>
               </div>
             </div>
           </div>

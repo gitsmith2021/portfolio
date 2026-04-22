@@ -9,20 +9,20 @@ import { Radio, ArrowDown } from 'lucide-react'
 export default function Hero() {
   return (
     <section
-      className="relative flex min-h-[100dvh] items-center overflow-hidden bg-[var(--bg)]"
+      className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[var(--bg)]"
       aria-labelledby="hero-heading"
     >
       {/* ── Animated BG Orbs ── */}
       <div className="glow-orb h-[600px] w-[600px] bg-[var(--color-primary-500)] opacity-[0.10] dark:opacity-[0.18] -top-48 -right-48" aria-hidden="true" />
       <div className="glow-orb h-[450px] w-[450px] bg-[var(--color-accent-500)] opacity-[0.07] dark:opacity-[0.12] bottom-0 -left-24" aria-hidden="true" />
-      <div className="glow-orb h-[280px] w-[280px] bg-[var(--color-amber-400)] opacity-[0.06] dark:opacity-[0.08] top-1/3 left-1/2" aria-hidden="true" />
+      <div className="glow-orb h-[280px] w-[280px] bg-[var(--color-amber-400)] opacity-[0.06] dark:opacity-[0.08] top-1/3 left-1/2 -translate-x-1/2" aria-hidden="true" />
 
       {/* ── Noise ── */}
       <div className="noise-overlay" aria-hidden="true" />
 
       {/* ── Grid ── */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.02] dark:opacity-[0.04]"
+        className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(var(--fg) 1px, transparent 1px), linear-gradient(90deg, var(--fg) 1px, transparent 1px)',
           backgroundSize: '56px 56px',
@@ -36,43 +36,44 @@ export default function Hero() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl"
+          className="max-w-4xl mx-auto flex flex-col items-center text-center"
         >
-          {/* Availability badge */}
-          <motion.div variants={staggerItem} className="mb-7 flex flex-wrap items-center gap-3">
+          {/* ── Eyebrow ── */}
+          <motion.div variants={staggerItem} className="mb-7 flex flex-wrap items-center justify-center gap-3">
             <span className="chip chip-primary">
-              <Radio size={11} strokeWidth={2.5} className="text-[var(--color-emerald-400)]" />
-              Open to Global Remote Roles
+              <Radio size={14} strokeWidth={2.5} className="text-[var(--color-emerald-500)] dark:text-[var(--color-emerald-400)]" />
+              Open to Roles Worldwide
             </span>
-            <span className="text-sm text-[var(--fg-subtle)] font-medium hidden sm:inline">
-              Coimbatore, India · 14+ Years Experience
+            <span className="text-sm text-[var(--fg-subtle)] font-medium">
+              Based in India · 14+ Years Experience
             </span>
           </motion.div>
 
-          {/* Headline */}
+          {/* ── Headline ── */}
           <motion.div variants={staggerItem}>
             <h1
               id="hero-heading"
-              className="mb-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[-0.03em] leading-[1.05] text-balance"
+              className="mb-6 text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--fg)] text-balance"
             >
-              Designing Scalable{' '}
+              Designing Scalable
+              <br />
               <span className="gradient-text">Systems,</span>
-              <br className="hidden sm:block" />
-              {' '}Not Just Screens.
+              <br />
+              Not Just Screens.
             </h1>
           </motion.div>
 
-          {/* Subtext */}
+          {/* ── Subtext ── */}
           <motion.div variants={staggerItem}>
-            <p className="mb-10 max-w-2xl text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed text-balance">
+            <p className="mb-10 max-w-2xl mx-auto text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed text-balance">
               Lead UX Designer specializing in healthcare SaaS, enterprise design systems,
               and frontend-aligned product architecture at{' '}
               <span className="font-semibold text-[var(--fg)]">UniteCare Software Solutions</span>.
             </p>
           </motion.div>
 
-          {/* CTAs */}
-          <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-3 sm:gap-4">
+          {/* ── CTAs ── */}
+          <motion.div variants={staggerItem} className="flex flex-wrap items-center justify-center gap-4">
             <Button variant="primary" size="lg" id="hero-cta-work">
               <Link href="/case-studies" className="flex items-center gap-2.5">
                 View Case Studies
